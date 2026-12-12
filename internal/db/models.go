@@ -478,6 +478,14 @@ type AlertEvent struct {
 	CreatedAt    time.Time        `json:"created_at"`
 }
 
+type Badge struct {
+	ID        uuid.UUID     `json:"id"`
+	ProjectID uuid.UUID     `json:"project_id"`
+	ProfileID uuid.UUID     `json:"profile_id"`
+	EntityID  uuid.NullUUID `json:"entity_id"`
+	CreatedAt time.Time     `json:"created_at"`
+}
+
 type Bundle struct {
 	ID        uuid.UUID `json:"id"`
 	Namespace string    `json:"namespace"`

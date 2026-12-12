@@ -71,6 +71,9 @@ enum Relation {
     RELATION_EXCEPTION_GET = 46 [(name) = "exception_get"];
     RELATION_EXCEPTION_UPSERT = 47 [(name) = "exception_upsert"];
     RELATION_EXCEPTION_DELETE = 48 [(name) = "exception_delete"];
+    RELATION_BADGE_GET = 49 [(name) = "badge_get"];
+    RELATION_BADGE_CREATE = 50 [(name) = "badge_create"];
+    RELATION_BADGE_DELETE = 51 [(name) = "badge_delete"];
 }
 
 extend google.protobuf.EnumValueOptions {
@@ -4347,6 +4350,52 @@ service ExceptionService {
     }
 }
 
+// BadgeService provides API endpoints for managing status-sharing badges.
+//
+// A badge is a public, revocable export of a profile's evaluation status,
+// optionally scoped to a single entity. The badge itself is served,
+// unauthenticated, as an SVG image from GET /badge/{id}.svg so it can be
+// embedded in a README.
+service BadgeService {
+    // ListBadges returns the badges for the current project.
+    rpc ListBadges(ListBadgesRequest) returns (ListBadgesResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/badges"
+        };
+
+        option (rpc_options) = {
+            target_resource: TARGET_RESOURCE_PROJECT
+            relation: RELATION_BADGE_GET
+        };
+    }
+
+    // CreateBadge creates a status badge for a profile, optionally scoped to a
+    // single entity. The badge is public and can be deleted at any time.
+    rpc CreateBadge(CreateBadgeRequest) returns (CreateBadgeResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/badge"
+            body: "*"
+        };
+
+        option (rpc_options) = {
+            target_resource: TARGET_RESOURCE_PROJECT
+            relation: RELATION_BADGE_CREATE
+        };
+    }
+
+    // DeleteBadge deletes (and therefore revokes) a badge.
+    rpc DeleteBadge(DeleteBadgeRequest) returns (DeleteBadgeResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/badge/{id}"
+        };
+
+        option (rpc_options) = {
+            target_resource: TARGET_RESOURCE_PROJECT
+            relation: RELATION_BADGE_DELETE
+        };
+    }
+}
+
 // ListEntitiesRequest is the request message for the ListEntities method
 message ListEntitiesRequest {
     // context is the context in which the entities are listed
@@ -4570,6 +4619,91 @@ message DeleteExceptionRequest {
 
 // DeleteExceptionResponse is the response to deleting an exception.
 message DeleteExceptionResponse {}
+
+// Badge is a public, revocable export of a profile's evaluation status.
+message Badge {
+    // id is the unique identifier of the badge. It is also the path
+    // component of the badge URL.
+    string id = 1;
+
+    // profile_id is the ID of the profile whose status is exported.
+    string profile_id = 2;
+
+    // profile_name is the name of the profile whose status is exported.
+    string profile_name = 3;
+
+    // entity_id is the ID of the entity the badge is scoped to. When empty,
+    // the badge reflects the status of the whole profile.
+    string entity_id = 4;
+
+    // entity_name is the name of the entity the badge is scoped to.
+    string entity_name = 5;
+
+    // badge_url is the path of the SVG badge, relative to the Minder server,
+    // for example /badge/123e4567-e89b-12d3-a456-426614174000.svg.
+    string badge_url = 6;
+
+    // created_at is when the badge was created.
+    google.protobuf.Timestamp created_at = 7;
+}
+
+// ListBadgesRequest requests the badges for a project.
+message ListBadgesRequest {
+    // context identifies the project.
+    Context context = 1;
+}
+
+// ListBadgesResponse contains the badges of a project.
+message ListBadgesResponse {
+    // badges is the list of badges.
+    repeated Badge badges = 1 [
+        (google.api.field_behavior) = REQUIRED
+    ];
+}
+
+// CreateBadgeRequest specifies a badge to create.
+message CreateBadgeRequest {
+    // context identifies the project.
+    Context context = 1;
+
+    // profile_name identifies the profile whose status is exported.
+    string profile_name = 2 [
+        (buf.validate.field).string = {
+            pattern: "^[A-Za-z][-/[:word:]]*$",
+            max_len: 200,
+        },
+        (google.api.field_behavior) = REQUIRED
+    ];
+
+    // entity_id optionally scopes the badge to a single entity. When omitted,
+    // the badge reflects the status of the whole profile.
+    optional string entity_id = 3 [
+        (buf.validate.field).string = {uuid: true}
+    ];
+}
+
+// CreateBadgeResponse contains the created badge.
+message CreateBadgeResponse {
+    // badge is the created badge.
+    Badge badge = 1 [
+        (google.api.field_behavior) = REQUIRED
+    ];
+}
+
+// DeleteBadgeRequest specifies the badge to delete.
+message DeleteBadgeRequest {
+    // context identifies the project.
+    Context context = 1;
+
+    // id is the ID of the badge to delete.
+    string id = 2 [
+        (buf.validate.field).string = {uuid: true},
+        (google.api.field_behavior) = REQUIRED
+    ];
+}
+
+// DeleteBadgeResponse is the response to deleting a badge.
+message DeleteBadgeResponse {}
 
 // UpstreamEntityRef providers enough information for the
 // provider to identify the entity in the upstream system.

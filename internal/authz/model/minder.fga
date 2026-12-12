@@ -90,6 +90,10 @@ type project
     define exception_upsert: editor or policy_writer
     define exception_delete: editor or policy_writer
 
+    define badge_get: viewer
+    define badge_create: editor or policy_writer
+    define badge_delete: editor or policy_writer
+
     define profile_status_get: viewer
 
     define entity_reconciliation_task_create: editor

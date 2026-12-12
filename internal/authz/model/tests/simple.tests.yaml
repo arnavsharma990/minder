@@ -57,6 +57,10 @@ tests:
       role_assignment_create: true
       role_assignment_remove: true
       entity_reconciliation_task_create: true
+      # Badges
+      badge_get: true
+      badge_create: true
+      badge_delete: true
   - user: user:admin1
     object: project:002
     assertions:
@@ -101,6 +105,10 @@ tests:
       role_assignment_create: false
       role_assignment_remove: false
       entity_reconciliation_task_create: false
+      # Badges: viewers can read but not manage
+      badge_get: true
+      badge_create: false
+      badge_delete: false
   - user: user:nonadmin1
     object: project:002  # editor
     assertions:
@@ -111,6 +119,9 @@ tests:
       artifact_update: true
       provider_get: true
       entity_reconciliation_task_create: true
+      badge_get: true
+      badge_create: true
+      badge_delete: true
   - user: user:nonadmin1
     object: project:003  # admin
     assertions:

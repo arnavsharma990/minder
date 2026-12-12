@@ -89,6 +89,11 @@ func RegisterGatewayHTTPHandlers(ctx context.Context, gwmux *runtime.ServeMux, g
 	if err := pb.RegisterExceptionServiceHandlerFromEndpoint(ctx, gwmux, grpcAddress, opts); err != nil {
 		log.Fatal().Err(err).Msg("failed to register gateway")
 	}
+
+	// Register the Badge service
+	if err := pb.RegisterBadgeServiceHandlerFromEndpoint(ctx, gwmux, grpcAddress, opts); err != nil {
+		log.Fatal().Err(err).Msg("failed to register gateway")
+	}
 }
 
 // RegisterGRPCServices registers the GRPC services
@@ -137,4 +142,7 @@ func RegisterGRPCServices(s *Server) {
 
 	// Register the Exception service
 	pb.RegisterExceptionServiceServer(s.grpcServer, s)
+
+	// Register the Badge service
+	pb.RegisterBadgeServiceServer(s.grpcServer, s)
 }

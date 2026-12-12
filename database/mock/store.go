@@ -222,6 +222,21 @@ func (mr *MockStoreMockRecorder) CountUsers(ctx any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountUsers", reflect.TypeOf((*MockStore)(nil).CountUsers), ctx)
 }
 
+// CreateBadge mocks base method.
+func (m *MockStore) CreateBadge(ctx context.Context, arg db.CreateBadgeParams) (db.Badge, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CreateBadge", ctx, arg)
+	ret0, _ := ret[0].(db.Badge)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreateBadge indicates an expected call of CreateBadge.
+func (mr *MockStoreMockRecorder) CreateBadge(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateBadge", reflect.TypeOf((*MockStore)(nil).CreateBadge), ctx, arg)
+}
+
 // CreateDataSource mocks base method.
 func (m *MockStore) CreateDataSource(ctx context.Context, arg db.CreateDataSourceParams) (db.DataSource, error) {
 	m.ctrl.T.Helper()
@@ -488,6 +503,21 @@ func (m *MockStore) DeleteAllPropertiesForEntity(ctx context.Context, entityID u
 func (mr *MockStoreMockRecorder) DeleteAllPropertiesForEntity(ctx, entityID any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteAllPropertiesForEntity", reflect.TypeOf((*MockStore)(nil).DeleteAllPropertiesForEntity), ctx, entityID)
+}
+
+// DeleteBadge mocks base method.
+func (m *MockStore) DeleteBadge(ctx context.Context, arg db.DeleteBadgeParams) (int64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteBadge", ctx, arg)
+	ret0, _ := ret[0].(int64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteBadge indicates an expected call of DeleteBadge.
+func (mr *MockStoreMockRecorder) DeleteBadge(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteBadge", reflect.TypeOf((*MockStore)(nil).DeleteBadge), ctx, arg)
 }
 
 // DeleteDataSource mocks base method.
@@ -956,6 +986,21 @@ func (mr *MockStoreMockRecorder) GetAllPropertiesForEntity(ctx, entityID any) *g
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllPropertiesForEntity", reflect.TypeOf((*MockStore)(nil).GetAllPropertiesForEntity), ctx, entityID)
 }
 
+// GetBadgeByID mocks base method.
+func (m *MockStore) GetBadgeByID(ctx context.Context, id uuid.UUID) (db.GetBadgeByIDRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetBadgeByID", ctx, id)
+	ret0, _ := ret[0].(db.GetBadgeByIDRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetBadgeByID indicates an expected call of GetBadgeByID.
+func (mr *MockStoreMockRecorder) GetBadgeByID(ctx, id any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBadgeByID", reflect.TypeOf((*MockStore)(nil).GetBadgeByID), ctx, id)
+}
+
 // GetBundle mocks base method.
 func (m *MockStore) GetBundle(ctx context.Context, arg db.GetBundleParams) (db.Bundle, error) {
 	m.ctrl.T.Helper()
@@ -1421,6 +1466,21 @@ func (mr *MockStoreMockRecorder) GetProfileByProjectAndName(ctx, arg any) *gomoc
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetProfileByProjectAndName", reflect.TypeOf((*MockStore)(nil).GetProfileByProjectAndName), ctx, arg)
 }
 
+// GetProfileIDByProjectAndName mocks base method.
+func (m *MockStore) GetProfileIDByProjectAndName(ctx context.Context, arg db.GetProfileIDByProjectAndNameParams) (uuid.UUID, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetProfileIDByProjectAndName", ctx, arg)
+	ret0, _ := ret[0].(uuid.UUID)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetProfileIDByProjectAndName indicates an expected call of GetProfileIDByProjectAndName.
+func (mr *MockStoreMockRecorder) GetProfileIDByProjectAndName(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetProfileIDByProjectAndName", reflect.TypeOf((*MockStore)(nil).GetProfileIDByProjectAndName), ctx, arg)
+}
+
 // GetProfileStatusByIdAndProject mocks base method.
 func (m *MockStore) GetProfileStatusByIdAndProject(ctx context.Context, arg db.GetProfileStatusByIdAndProjectParams) (db.GetProfileStatusByIdAndProjectRow, error) {
 	m.ctrl.T.Helper()
@@ -1613,6 +1673,21 @@ func (m *MockStore) GetRuleEvaluationByProfileIdAndRuleType(ctx context.Context,
 func (mr *MockStoreMockRecorder) GetRuleEvaluationByProfileIdAndRuleType(ctx, profileID, ruleName, entityID, ruleTypeName any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRuleEvaluationByProfileIdAndRuleType", reflect.TypeOf((*MockStore)(nil).GetRuleEvaluationByProfileIdAndRuleType), ctx, profileID, ruleName, entityID, ruleTypeName)
+}
+
+// GetRuleEvaluationStatusCountsByProfileAndEntity mocks base method.
+func (m *MockStore) GetRuleEvaluationStatusCountsByProfileAndEntity(ctx context.Context, arg db.GetRuleEvaluationStatusCountsByProfileAndEntityParams) (db.GetRuleEvaluationStatusCountsByProfileAndEntityRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetRuleEvaluationStatusCountsByProfileAndEntity", ctx, arg)
+	ret0, _ := ret[0].(db.GetRuleEvaluationStatusCountsByProfileAndEntityRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetRuleEvaluationStatusCountsByProfileAndEntity indicates an expected call of GetRuleEvaluationStatusCountsByProfileAndEntity.
+func (mr *MockStoreMockRecorder) GetRuleEvaluationStatusCountsByProfileAndEntity(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRuleEvaluationStatusCountsByProfileAndEntity", reflect.TypeOf((*MockStore)(nil).GetRuleEvaluationStatusCountsByProfileAndEntity), ctx, arg)
 }
 
 // GetRuleInstancesEntityInProjects mocks base method.
@@ -1941,6 +2016,21 @@ func (m *MockStore) ListAllRootProjects(ctx context.Context) ([]db.Project, erro
 func (mr *MockStoreMockRecorder) ListAllRootProjects(ctx any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAllRootProjects", reflect.TypeOf((*MockStore)(nil).ListAllRootProjects), ctx)
+}
+
+// ListBadgesByProject mocks base method.
+func (m *MockStore) ListBadgesByProject(ctx context.Context, projectID uuid.UUID) ([]db.ListBadgesByProjectRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListBadgesByProject", ctx, projectID)
+	ret0, _ := ret[0].([]db.ListBadgesByProjectRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListBadgesByProject indicates an expected call of ListBadgesByProject.
+func (mr *MockStoreMockRecorder) ListBadgesByProject(ctx, projectID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListBadgesByProject", reflect.TypeOf((*MockStore)(nil).ListBadgesByProject), ctx, projectID)
 }
 
 // ListDataSourceFunctions mocks base method.

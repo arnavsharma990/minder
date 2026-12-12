@@ -28,6 +28,10 @@ type Querier interface {
 	CountProfilesByName(ctx context.Context, name string) (int64, error)
 	CountProfilesByProjectID(ctx context.Context, projectID uuid.UUID) (int64, error)
 	CountUsers(ctx context.Context) (int64, error)
+	// SPDX-FileCopyrightText: Copyright 2026 The Minder Authors
+	// SPDX-License-Identifier: Apache-2.0
+	// CreateBadge creates a badge for a profile, optionally scoped to an entity.
+	CreateBadge(ctx context.Context, arg CreateBadgeParams) (Badge, error)
 	// CreateDataSource creates a new datasource in a given project.
 	CreateDataSource(ctx context.Context, arg CreateDataSourceParams) (DataSource, error)
 	CreateEntitlements(ctx context.Context, arg CreateEntitlementsParams) error
@@ -57,6 +61,8 @@ type Querier interface {
 	CreateSubscription(ctx context.Context, arg CreateSubscriptionParams) (Subscription, error)
 	CreateUser(ctx context.Context, identitySubject string) (User, error)
 	DeleteAllPropertiesForEntity(ctx context.Context, entityID uuid.UUID) error
+	// DeleteBadge deletes a badge from a project.
+	DeleteBadge(ctx context.Context, arg DeleteBadgeParams) (int64, error)
 	DeleteDataSource(ctx context.Context, arg DeleteDataSourceParams) (DataSource, error)
 	DeleteDataSourceFunction(ctx context.Context, arg DeleteDataSourceFunctionParams) (DataSourcesFunction, error)
 	// DeleteDataSourceFunctions deletes all functions associated with a given datasource
@@ -100,6 +106,8 @@ type Querier interface {
 	GetAccessTokenByProvider(ctx context.Context, provider string) ([]ProviderAccessToken, error)
 	GetAccessTokenSinceDate(ctx context.Context, arg GetAccessTokenSinceDateParams) (ProviderAccessToken, error)
 	GetAllPropertiesForEntity(ctx context.Context, entityID uuid.UUID) ([]Property, error)
+	// GetBadgeByID returns a badge with the status needed to render it.
+	GetBadgeByID(ctx context.Context, id uuid.UUID) (GetBadgeByIDRow, error)
 	GetBundle(ctx context.Context, arg GetBundleParams) (Bundle, error)
 	GetChildrenProjects(ctx context.Context, id uuid.UUID) ([]GetChildrenProjectsRow, error)
 	// GetDataSource retrieves a datasource by its id and a project hierarchy.
@@ -172,6 +180,8 @@ type Querier interface {
 	GetProfileByNameAndLock(ctx context.Context, arg GetProfileByNameAndLockParams) (Profile, error)
 	GetProfileByProjectAndID(ctx context.Context, arg GetProfileByProjectAndIDParams) ([]GetProfileByProjectAndIDRow, error)
 	GetProfileByProjectAndName(ctx context.Context, arg GetProfileByProjectAndNameParams) ([]GetProfileByProjectAndNameRow, error)
+	// GetProfileIDByProjectAndName returns the ID of a profile by name.
+	GetProfileIDByProjectAndName(ctx context.Context, arg GetProfileIDByProjectAndNameParams) (uuid.UUID, error)
 	GetProfileStatusByIdAndProject(ctx context.Context, arg GetProfileStatusByIdAndProjectParams) (GetProfileStatusByIdAndProjectRow, error)
 	GetProfileStatusByNameAndProject(ctx context.Context, arg GetProfileStatusByNameAndProjectParams) (GetProfileStatusByNameAndProjectRow, error)
 	GetProfileStatusByProject(ctx context.Context, projectID uuid.UUID) ([]GetProfileStatusByProjectRow, error)
@@ -187,6 +197,9 @@ type Querier interface {
 	// provider that matches the name.
 	GetProviderByName(ctx context.Context, arg GetProviderByNameParams) (Provider, error)
 	GetRootProjectByID(ctx context.Context, id uuid.UUID) (Project, error)
+	// GetRuleEvaluationStatusCountsByProfileAndEntity aggregates the latest
+	// evaluation statuses of a profile for a single entity.
+	GetRuleEvaluationStatusCountsByProfileAndEntity(ctx context.Context, arg GetRuleEvaluationStatusCountsByProfileAndEntityParams) (GetRuleEvaluationStatusCountsByProfileAndEntityRow, error)
 	GetRuleInstancesEntityInProjects(ctx context.Context, arg GetRuleInstancesEntityInProjectsParams) ([]RuleInstance, error)
 	GetRuleInstancesForProfile(ctx context.Context, profileID uuid.UUID) ([]RuleInstance, error)
 	GetRuleTypeByID(ctx context.Context, arg GetRuleTypeByIDParams) (RuleType, error)
@@ -212,6 +225,8 @@ type Querier interface {
 	InsertEvaluationStatus(ctx context.Context, arg InsertEvaluationStatusParams) (uuid.UUID, error)
 	InsertRemediationEvent(ctx context.Context, arg InsertRemediationEventParams) error
 	ListAllRootProjects(ctx context.Context) ([]Project, error)
+	// ListBadgesByProject lists the badges of a project.
+	ListBadgesByProject(ctx context.Context, projectID uuid.UUID) ([]ListBadgesByProjectRow, error)
 	// ListDataSourceFunctions retrieves all functions for a datasource.
 	ListDataSourceFunctions(ctx context.Context, arg ListDataSourceFunctionsParams) ([]DataSourcesFunction, error)
 	// ListDataSources retrieves all datasources for project hierarchy.

@@ -53,6 +53,10 @@
     {
       "name": "ExceptionService",
       "description": "ExceptionService provides API endpoints for managing exceptions."
+    },
+    {
+      "name": "BadgeService",
+      "description": "BadgeService provides API endpoints for managing status-sharing badges.\n\nA badge is a public, revocable export of a profile's evaluation status,\noptionally scoped to a single entity. The badge itself is served,\nunauthenticated, as an SVG image from GET /badge/{id}.svg so it can be\nembedded in a README."
     }
   ],
   "consumes": [
@@ -530,6 +534,119 @@
         ],
         "tags": [
           "OAuthService"
+        ]
+      }
+    },
+    "/api/v1/badge": {
+      "post": {
+        "summary": "CreateBadge creates a status badge for a profile, optionally scoped to a\nsingle entity. The badge is public and can be deleted at any time.",
+        "operationId": "BadgeService_CreateBadge",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1CreateBadgeResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": "CreateBadgeRequest specifies a badge to create.",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateBadgeRequest"
+            }
+          }
+        ],
+        "tags": [
+          "BadgeService"
+        ]
+      }
+    },
+    "/api/v1/badge/{id}": {
+      "delete": {
+        "summary": "DeleteBadge deletes (and therefore revokes) a badge.",
+        "operationId": "BadgeService_DeleteBadge",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1DeleteBadgeResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "id is the ID of the badge to delete.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "context.provider",
+            "description": "name of the provider\nThis is optional, but some existing clients may set the field unconditionally,\nso an empty string is also an allowed value.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "context.project",
+            "description": "ID or name of the project.  If empty or unset, will select the user's default\nproject if they only have one project.  Existing clients may unconditionally set\nthis to the empty string rather than leaving this unset, so we allow \"\" as an\nalias for unset.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "context.retiredOrganization",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BadgeService"
+        ]
+      }
+    },
+    "/api/v1/badges": {
+      "get": {
+        "summary": "ListBadges returns the badges for the current project.",
+        "operationId": "BadgeService_ListBadges",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListBadgesResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "context.provider",
+            "description": "name of the provider\nThis is optional, but some existing clients may set the field unconditionally,\nso an empty string is also an allowed value.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "context.project",
+            "description": "ID or name of the project.  If empty or unset, will select the user's default\nproject if they only have one project.  Existing clients may unconditionally set\nthis to the empty string rather than leaving this unset, so we allow \"\" as an\nalias for unset.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "context.retiredOrganization",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BadgeService"
         ]
       }
     },
@@ -4234,6 +4351,41 @@
         }
       }
     },
+    "v1Badge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "id is the unique identifier of the badge. It is also the path\ncomponent of the badge URL."
+        },
+        "profileId": {
+          "type": "string",
+          "description": "profile_id is the ID of the profile whose status is exported."
+        },
+        "profileName": {
+          "type": "string",
+          "description": "profile_name is the name of the profile whose status is exported."
+        },
+        "entityId": {
+          "type": "string",
+          "description": "entity_id is the ID of the entity the badge is scoped to. When empty,\nthe badge reflects the status of the whole profile."
+        },
+        "entityName": {
+          "type": "string",
+          "description": "entity_name is the name of the entity the badge is scoped to."
+        },
+        "badgeUrl": {
+          "type": "string",
+          "description": "badge_url is the path of the SVG badge, relative to the Minder server,\nfor example /badge/123e4567-e89b-12d3-a456-426614174000.svg."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "created_at is when the badge was created."
+        }
+      },
+      "description": "Badge is a public, revocable export of a profile's evaluation status."
+    },
     "v1BuiltinType": {
       "type": "object",
       "properties": {
@@ -4284,6 +4436,40 @@
         }
       },
       "description": "ContextV2 defines the context in which a rule is evaluated."
+    },
+    "v1CreateBadgeRequest": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/v1Context",
+          "description": "context identifies the project."
+        },
+        "profileName": {
+          "type": "string",
+          "description": "profile_name identifies the profile whose status is exported."
+        },
+        "entityId": {
+          "type": "string",
+          "description": "entity_id optionally scopes the badge to a single entity. When omitted,\nthe badge reflects the status of the whole profile."
+        }
+      },
+      "description": "CreateBadgeRequest specifies a badge to create.",
+      "required": [
+        "profileName"
+      ]
+    },
+    "v1CreateBadgeResponse": {
+      "type": "object",
+      "properties": {
+        "badge": {
+          "$ref": "#/definitions/v1Badge",
+          "description": "badge is the created badge."
+        }
+      },
+      "description": "CreateBadgeResponse contains the created badge.",
+      "required": [
+        "badge"
+      ]
     },
     "v1CreateDataSourceRequest": {
       "type": "object",
@@ -4618,6 +4804,10 @@
         }
       },
       "description": "DataSourceReference is a reference to a data source.\nNote that for a resource to refer to a data source the data source must\nbe available in the same project hierarchy."
+    },
+    "v1DeleteBadgeResponse": {
+      "type": "object",
+      "description": "DeleteBadgeResponse is the response to deleting a badge."
     },
     "v1DeleteDataSourceByIdResponse": {
       "type": "object",
@@ -5442,6 +5632,23 @@
       },
       "required": [
         "results"
+      ]
+    },
+    "v1ListBadgesResponse": {
+      "type": "object",
+      "properties": {
+        "badges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Badge"
+          },
+          "description": "badges is the list of badges."
+        }
+      },
+      "description": "ListBadgesResponse contains the badges of a project.",
+      "required": [
+        "badges"
       ]
     },
     "v1ListChildProjectsResponse": {

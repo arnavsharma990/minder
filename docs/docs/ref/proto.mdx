@@ -62,6 +62,23 @@ export const TypeLink = ({ children, type }) => {
 
 
 
+<Service id="minder-v1-BadgeService">BadgeService</Service>
+
+BadgeService provides API endpoints for managing status-sharing badges.
+
+A badge is a public, revocable export of a profile's evaluation status,
+optionally scoped to a single entity. The badge itself is served,
+unauthenticated, as an SVG image from GET /badge/{id}.svg so it can be
+embedded in a README.
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| ListBadges | [ListBadgesRequest](#minder-v1-ListBadgesRequest) | [ListBadgesResponse](#minder-v1-ListBadgesResponse) | ListBadges returns the badges for the current project. |
+| CreateBadge | [CreateBadgeRequest](#minder-v1-CreateBadgeRequest) | [CreateBadgeResponse](#minder-v1-CreateBadgeResponse) | CreateBadge creates a status badge for a profile, optionally scoped to a single entity. The badge is public and can be deleted at any time. |
+| DeleteBadge | [DeleteBadgeRequest](#minder-v1-DeleteBadgeRequest) | [DeleteBadgeResponse](#minder-v1-DeleteBadgeResponse) | DeleteBadge deletes (and therefore revokes) a badge. |
+
+
+
 <Service id="minder-v1-DataSourceService">DataSourceService</Service>
 
 
@@ -364,6 +381,23 @@ and undefined so for the "let's not auto-register anything" case we'd just let t
 
 
 
+<Message id="minder-v1-Badge">Badge</Message>
+
+Badge is a public, revocable export of a profile's evaluation status.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| id | <TypeLink type="string">string</TypeLink> |  | id is the unique identifier of the badge. It is also the path component of the badge URL. |
+| profile_id | <TypeLink type="string">string</TypeLink> |  | profile_id is the ID of the profile whose status is exported. |
+| profile_name | <TypeLink type="string">string</TypeLink> |  | profile_name is the name of the profile whose status is exported. |
+| entity_id | <TypeLink type="string">string</TypeLink> |  | entity_id is the ID of the entity the badge is scoped to. When empty, the badge reflects the status of the whole profile. |
+| entity_name | <TypeLink type="string">string</TypeLink> |  | entity_name is the name of the entity the badge is scoped to. |
+| badge_url | <TypeLink type="string">string</TypeLink> |  | badge_url is the path of the SVG badge, relative to the Minder server, for example /badge/123e4567-e89b-12d3-a456-426614174000.svg. |
+| created_at | <TypeLink type="google-protobuf-Timestamp">google.protobuf.Timestamp</TypeLink> |  | created_at is when the badge was created. |
+
+
+
 <Message id="minder-v1-Build">Build</Message>
 
 
@@ -424,6 +458,30 @@ ContextV2 defines the context in which a rule is evaluated.
 | ----- | ---- | ----- | ----------- |
 | project_id | <TypeLink type="string">string</TypeLink> |  | project is the project ID or name. If empty or unset, will select the user's default project if they only have one project. |
 | provider | <TypeLink type="string">string</TypeLink> |  | name of the provider. Set to empty string when not applicable. |
+
+
+
+<Message id="minder-v1-CreateBadgeRequest">CreateBadgeRequest</Message>
+
+CreateBadgeRequest specifies a badge to create.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| context | <TypeLink type="minder-v1-Context">Context</TypeLink> |  | context identifies the project. |
+| profile_name | <TypeLink type="string">string</TypeLink> |  | profile_name identifies the profile whose status is exported. |
+| entity_id | <TypeLink type="string">string</TypeLink> | optional | entity_id optionally scopes the badge to a single entity. When omitted, the badge reflects the status of the whole profile. |
+
+
+
+<Message id="minder-v1-CreateBadgeResponse">CreateBadgeResponse</Message>
+
+CreateBadgeResponse contains the created badge.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| badge | <TypeLink type="minder-v1-Badge">Badge</TypeLink> |  | badge is the created badge. |
 
 
 
@@ -671,6 +729,24 @@ be available in the same project hierarchy.
 | ----- | ---- | ----- | ----------- |
 | name | <TypeLink type="string">string</TypeLink> |  | name is the name of the data source within the project hierarchy. |
 | alias | <TypeLink type="string">string</TypeLink> |  | alias is the alias used to refer to the data source in the rule definition. If left unset, it will default to the name of the data source. |
+
+
+
+<Message id="minder-v1-DeleteBadgeRequest">DeleteBadgeRequest</Message>
+
+DeleteBadgeRequest specifies the badge to delete.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| context | <TypeLink type="minder-v1-Context">Context</TypeLink> |  | context identifies the project. |
+| id | <TypeLink type="string">string</TypeLink> |  | id is the ID of the badge to delete. |
+
+
+
+<Message id="minder-v1-DeleteBadgeResponse">DeleteBadgeResponse</Message>
+
+DeleteBadgeResponse is the response to deleting a badge.
 
 
 
@@ -1777,6 +1853,28 @@ Invitation is an invitation to join a project. This is only used in responses.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | results | <TypeLink type="minder-v1-Artifact">Artifact</TypeLink> | repeated |  |
+
+
+
+<Message id="minder-v1-ListBadgesRequest">ListBadgesRequest</Message>
+
+ListBadgesRequest requests the badges for a project.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| context | <TypeLink type="minder-v1-Context">Context</TypeLink> |  | context identifies the project. |
+
+
+
+<Message id="minder-v1-ListBadgesResponse">ListBadgesResponse</Message>
+
+ListBadgesResponse contains the badges of a project.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| badges | <TypeLink type="minder-v1-Badge">Badge</TypeLink> | repeated | badges is the list of badges. |
 
 
 
@@ -3571,6 +3669,9 @@ existing ones.
 | RELATION_EXCEPTION_GET | 46 |  |
 | RELATION_EXCEPTION_UPSERT | 47 |  |
 | RELATION_EXCEPTION_DELETE | 48 |  |
+| RELATION_BADGE_GET | 49 |  |
+| RELATION_BADGE_CREATE | 50 |  |
+| RELATION_BADGE_DELETE | 51 |  |
 
 
 

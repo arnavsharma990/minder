@@ -135,6 +135,7 @@ type Server struct {
 	pb.UnimplementedDataSourceServiceServer
 	pb.UnimplementedEntityInstanceServiceServer
 	pb.UnimplementedExceptionServiceServer
+	pb.UnimplementedBadgeServiceServer
 }
 
 // NewServer creates a new server instance
@@ -399,6 +400,9 @@ func (s *Server) StartHTTPServer(ctx context.Context) error {
 	appHandler := webhook.HandleGitHubAppWebhook(s.store, s.ghProviders, s.mt, s.evt)
 	mux.Handle("/api/v1/ghapp/", otelmw(withMiddleware(appHandler)))
 	mux.Handle("/api/v1/gh-marketplace/", otelmw(withMiddleware(webhook.NoopWebhookHandler(s.mt))))
+
+	// Public SVG status badges, embedded in READMEs and therefore unauthenticated.
+	mux.Handle(badgePathPrefix, http.HandlerFunc(s.HandleBadge()))
 
 	mux.Handle("/static/", fs)
 

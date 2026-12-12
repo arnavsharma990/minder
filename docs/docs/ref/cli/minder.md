@@ -28,6 +28,7 @@ https://docs.mindersec.dev/
 * [minder apply](minder_apply.md)	 - Apply multiple minder resources
 * [minder artifact](minder_artifact.md)	 - Manage artifacts within a minder control plane
 * [minder auth](minder_auth.md)	 - Authorize and manage accounts within a minder control plane
+* [minder badge](minder_badge.md)	 - Manage public status badges
 * [minder completion](minder_completion.md)	 - Generate the autocompletion script for the specified shell
 * [minder datasource](minder_datasource.md)	 - Manage data sources within a minder control plane
 * [minder entity](minder_entity.md)	 - Manage entities within a Minder project

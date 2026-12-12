@@ -3949,3 +3949,203 @@ var ExceptionService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "minder/v1/minder.proto",
 }
+
+const (
+	BadgeService_ListBadges_FullMethodName  = "/minder.v1.BadgeService/ListBadges"
+	BadgeService_CreateBadge_FullMethodName = "/minder.v1.BadgeService/CreateBadge"
+	BadgeService_DeleteBadge_FullMethodName = "/minder.v1.BadgeService/DeleteBadge"
+)
+
+// BadgeServiceClient is the client API for BadgeService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// BadgeService provides API endpoints for managing status-sharing badges.
+//
+// A badge is a public, revocable export of a profile's evaluation status,
+// optionally scoped to a single entity. The badge itself is served,
+// unauthenticated, as an SVG image from GET /badge/{id}.svg so it can be
+// embedded in a README.
+type BadgeServiceClient interface {
+	// ListBadges returns the badges for the current project.
+	ListBadges(ctx context.Context, in *ListBadgesRequest, opts ...grpc.CallOption) (*ListBadgesResponse, error)
+	// CreateBadge creates a status badge for a profile, optionally scoped to a
+	// single entity. The badge is public and can be deleted at any time.
+	CreateBadge(ctx context.Context, in *CreateBadgeRequest, opts ...grpc.CallOption) (*CreateBadgeResponse, error)
+	// DeleteBadge deletes (and therefore revokes) a badge.
+	DeleteBadge(ctx context.Context, in *DeleteBadgeRequest, opts ...grpc.CallOption) (*DeleteBadgeResponse, error)
+}
+
+type badgeServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewBadgeServiceClient(cc grpc.ClientConnInterface) BadgeServiceClient {
+	return &badgeServiceClient{cc}
+}
+
+func (c *badgeServiceClient) ListBadges(ctx context.Context, in *ListBadgesRequest, opts ...grpc.CallOption) (*ListBadgesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBadgesResponse)
+	err := c.cc.Invoke(ctx, BadgeService_ListBadges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *badgeServiceClient) CreateBadge(ctx context.Context, in *CreateBadgeRequest, opts ...grpc.CallOption) (*CreateBadgeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateBadgeResponse)
+	err := c.cc.Invoke(ctx, BadgeService_CreateBadge_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *badgeServiceClient) DeleteBadge(ctx context.Context, in *DeleteBadgeRequest, opts ...grpc.CallOption) (*DeleteBadgeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteBadgeResponse)
+	err := c.cc.Invoke(ctx, BadgeService_DeleteBadge_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// BadgeServiceServer is the server API for BadgeService service.
+// All implementations must embed UnimplementedBadgeServiceServer
+// for forward compatibility.
+//
+// BadgeService provides API endpoints for managing status-sharing badges.
+//
+// A badge is a public, revocable export of a profile's evaluation status,
+// optionally scoped to a single entity. The badge itself is served,
+// unauthenticated, as an SVG image from GET /badge/{id}.svg so it can be
+// embedded in a README.
+type BadgeServiceServer interface {
+	// ListBadges returns the badges for the current project.
+	ListBadges(context.Context, *ListBadgesRequest) (*ListBadgesResponse, error)
+	// CreateBadge creates a status badge for a profile, optionally scoped to a
+	// single entity. The badge is public and can be deleted at any time.
+	CreateBadge(context.Context, *CreateBadgeRequest) (*CreateBadgeResponse, error)
+	// DeleteBadge deletes (and therefore revokes) a badge.
+	DeleteBadge(context.Context, *DeleteBadgeRequest) (*DeleteBadgeResponse, error)
+	mustEmbedUnimplementedBadgeServiceServer()
+}
+
+// UnimplementedBadgeServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedBadgeServiceServer struct{}
+
+func (UnimplementedBadgeServiceServer) ListBadges(context.Context, *ListBadgesRequest) (*ListBadgesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBadges not implemented")
+}
+func (UnimplementedBadgeServiceServer) CreateBadge(context.Context, *CreateBadgeRequest) (*CreateBadgeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateBadge not implemented")
+}
+func (UnimplementedBadgeServiceServer) DeleteBadge(context.Context, *DeleteBadgeRequest) (*DeleteBadgeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteBadge not implemented")
+}
+func (UnimplementedBadgeServiceServer) mustEmbedUnimplementedBadgeServiceServer() {}
+func (UnimplementedBadgeServiceServer) testEmbeddedByValue()                      {}
+
+// UnsafeBadgeServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to BadgeServiceServer will
+// result in compilation errors.
+type UnsafeBadgeServiceServer interface {
+	mustEmbedUnimplementedBadgeServiceServer()
+}
+
+func RegisterBadgeServiceServer(s grpc.ServiceRegistrar, srv BadgeServiceServer) {
+	// If the following call panics, it indicates UnimplementedBadgeServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&BadgeService_ServiceDesc, srv)
+}
+
+func _BadgeService_ListBadges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBadgesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BadgeServiceServer).ListBadges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BadgeService_ListBadges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BadgeServiceServer).ListBadges(ctx, req.(*ListBadgesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BadgeService_CreateBadge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateBadgeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BadgeServiceServer).CreateBadge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BadgeService_CreateBadge_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BadgeServiceServer).CreateBadge(ctx, req.(*CreateBadgeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BadgeService_DeleteBadge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteBadgeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BadgeServiceServer).DeleteBadge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BadgeService_DeleteBadge_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BadgeServiceServer).DeleteBadge(ctx, req.(*DeleteBadgeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// BadgeService_ServiceDesc is the grpc.ServiceDesc for BadgeService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var BadgeService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "minder.v1.BadgeService",
+	HandlerType: (*BadgeServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListBadges",
+			Handler:    _BadgeService_ListBadges_Handler,
+		},
+		{
+			MethodName: "CreateBadge",
+			Handler:    _BadgeService_CreateBadge_Handler,
+		},
+		{
+			MethodName: "DeleteBadge",
+			Handler:    _BadgeService_DeleteBadge_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "minder/v1/minder.proto",
+}
